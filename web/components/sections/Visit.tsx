@@ -1,22 +1,27 @@
-'use client';
-
-import { ArrowUpRight } from 'lucide-react';
+/* eslint-disable @next/next/no-img-element */
 import { business, links } from '@/lib/site';
+import { cine } from '@/lib/cine';
 import OpenStatus from '../OpenStatus';
 
-/** Visit: address, phone and hours beside the owner's Google map (shown in the site's dark tones). */
+/** Visit: where we are and when, the shopfront to look for, and the owner's Google map in the site's dark tones. */
 export default function Visit({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
   const H = headingLevel === 2 ? 'h2' : 'h3';
+  const shop = cine('storefront-sign');
   return (
-    <section className="visit" id="visit" aria-labelledby="visit-h">
-      <div className="wrap visit__grid">
-        <div className="visit__info">
-          <div style={{ display: 'grid', gap: 18 }}>
+    <section className="visit sec" id="visit" aria-labelledby="visit-h">
+      <div className="wrap">
+        <header className="sec-head sec-head--row">
+          <div className="sec-head__text">
             <OpenStatus />
-            <H className="serif t-xl" id="visit-h" data-lines>
-              Visit the Studio
+            <H className="h2" id="visit-h" data-lines>
+              Visit the showroom
             </H>
           </div>
+          <a className="btn" href={links.directions} target="_blank" rel="noopener noreferrer" data-track="click_directions">
+            Get directions <span className="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+        </header>
+        <div className="visit__grid">
           <dl className="visit__rows">
             <div className="visit__row">
               <dt>Address</dt>
@@ -27,8 +32,8 @@ export default function Visit({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
               </dd>
             </div>
             <div className="visit__row">
-              <dt>Landmark</dt>
-              <dd>{business.landmark}</dd>
+              <dt>Look for</dt>
+              <dd>The yellow Shine Squad sign, next to KIMS Hospital</dd>
             </div>
             <div className="visit__row">
               <dt>Hours</dt>
@@ -39,7 +44,7 @@ export default function Visit({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
               </dd>
             </div>
             <div className="visit__row">
-              <dt>Phone</dt>
+              <dt>Phone and WhatsApp</dt>
               <dd>
                 <a href={links.tel} data-track="click_call">
                   {business.phoneDisplay}
@@ -47,14 +52,12 @@ export default function Visit({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
               </dd>
             </div>
           </dl>
-          <div className="visit__actions">
-            <a className="cta" href={links.directions} target="_blank" rel="noopener noreferrer" data-track="click_directions">
-              Get directions <ArrowUpRight aria-hidden="true" />
-            </a>
+          <div className="visit__map">
+            <iframe src={links.mapEmbed} title="Shine Squad on Google Maps, Minister Road, Secunderabad" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
           </div>
-        </div>
-        <div className="visit__map">
-          <iframe src={links.mapEmbed} title="Shine Squad on Google Maps, Minister Road, Secunderabad" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+          <figure className="visit__pic">
+            <img src={shop.src} srcSet={shop.srcSet} sizes="(min-width: 1024px) 30vw, (min-width: 600px) 50vw, 100vw" width={shop.width} height={shop.height} alt="The Shine Squad shopfront with its yellow signboard on Minister Road" loading="lazy" decoding="async" />
+          </figure>
         </div>
       </div>
     </section>

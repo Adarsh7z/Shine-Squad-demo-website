@@ -316,6 +316,9 @@ export const offerGroups = [
 /** The main action, word for word in the nav, the hero, the booking and the phone bar. */
 export const MAIN_ACTION = 'Book a free consultation';
 
+/** The hero's background film, supplied with the design brief (hosted on the SceneAI CDN). */
+export const HERO_VIDEO = 'https://cdn.sceneai.art/Hero%20section%20video%20file%20(2)/37091057-3719-4207-815c-745ebf57aeb4.mp4';
+
 // Real builds from the Car Jewel YouTube channel.
 export const builds = [
   { id: 'V_D8MGm7nAI', title: 'Porsche Cayenne', work: 'Leather interior, Android system, 360° camera, ambient light' },

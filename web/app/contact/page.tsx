@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { ArrowRight } from 'lucide-react';
 import { MAIN_ACTION, business, faqs, links } from '@/lib/site';
 import Visit from '@/components/sections/Visit';
 import Booking from '@/components/sections/Booking';
@@ -21,21 +20,20 @@ export default function ContactPage() {
     <>
       <section className="page-head" aria-labelledby="contact-h">
         <div className="wrap page-head__grid">
-          <div>
-            <p className="caps muted">Contact</p>
-            <h1 className="serif t-xl" id="contact-h" data-lines>
-              Talk to the Studio
+          <div className="page-head__text">
+            <h1 className="page-title" id="contact-h" data-lines>
+              Talk to the showroom team
             </h1>
           </div>
-          <div style={{ display: 'grid', gap: 26, justifyItems: 'start', alignContent: 'end' }}>
-            <p className="lede" style={{ fontSize: 17 }}>
+          <div className="page-head__text">
+            <p className="lede">
               Call or WhatsApp {business.phoneDisplay}, Monday to Saturday, 10 am to 10 pm. Or send your details below and we reply on WhatsApp.
             </p>
             <div className="page-head__actions">
-              <a href="#book" className="cta cta--solid">
-                {MAIN_ACTION} <ArrowRight aria-hidden="true" />
+              <a href="#book" className="btn btn--solid">
+                {MAIN_ACTION} <span className="btn__arrow" aria-hidden="true">↗</span>
               </a>
-              <a href={links.tel} className="cta" data-track="click_call">
+              <a href={links.tel} className="btn" data-track="click_call">
                 Call {business.phoneDisplay}
               </a>
             </div>
@@ -46,8 +44,8 @@ export default function ContactPage() {
       <section className="block" aria-labelledby="faq-h">
         <div className="wrap split">
           <div>
-            <h2 className="serif t-l" id="faq-h" data-lines>
-              Questions Customers Ask
+            <h2 className="h2" id="faq-h" data-lines>
+              Questions customers ask
             </h2>
           </div>
           <div className="qa">

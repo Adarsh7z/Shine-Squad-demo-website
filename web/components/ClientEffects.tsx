@@ -20,18 +20,12 @@ export function track(event: string, params: Record<string, unknown> = {}) {
 }
 
 /**
- * The hero's one entrance on load (also after client-side navigation) and click tracking via [data-track].
- * Nothing fades in on scroll.
+ * Click tracking via [data-track]. (The hero's entrance is CSS alone, keyed on html.m-enter.)
  */
 export default function ClientEffects() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const hero = document.querySelector<HTMLElement>('.hero[data-enter]');
-    if (hero && !hero.classList.contains('is-entered')) {
-      requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-entered')));
-    }
-
     const onClick = (e: MouseEvent) => {
       const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
       if (el) track(el.dataset.track!, { href: (el as HTMLAnchorElement).href });

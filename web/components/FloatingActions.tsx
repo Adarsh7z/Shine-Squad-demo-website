@@ -15,7 +15,7 @@ export default function FloatingActions() {
   const [formVisible, setFormVisible] = useState(false);
 
   useEffect(() => {
-    const heroBtn = document.querySelector('.hero .cta, .page-head .cta');
+    const heroBtn = document.querySelector('.hero .btn, .page-head .btn');
     const form = document.getElementById('book');
     setHeroVisible(!!heroBtn);
     setFormVisible(false);
@@ -39,7 +39,7 @@ export default function FloatingActions() {
       <a href={links.tel} className="actionbar__call" aria-label={`Call ${business.phoneDisplay}`} data-track="click_call">
         <Phone aria-hidden="true" />
       </a>
-      <a href="/#book" className="cta cta--solid">
+      <a href="/#book" className="btn btn--solid">
         {MAIN_ACTION}
       </a>
     </nav>

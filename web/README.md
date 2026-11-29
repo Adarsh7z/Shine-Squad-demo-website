@@ -21,12 +21,13 @@ npx serve out        # optional: preview the exact files Cloudflare will host
 
 ## Design
 
-A dark, cinematic, scroll-driven site:
+A dark "showroom after dark" site, scroll-driven but quiet:
 
-- **Look:** black ground, warm white type, the signboard yellow only on the logo tile and focus rings. Display type Instrument Serif, text Albert Sans. Photos share one dark grade (`npm run images` writes them to `public/images/cine`).
-- **Home page scenes:** hero (blurred headline over the i20) · statement with a trail of photos · approach · three pinned steps (Inspect, Craft, Deliver) · manifesto whose words light up · pinned services with image wipes · "Dull / Ends Here" · previous builds · Google reviews · visit + map · WhatsApp booking · finale.
-- **Motion:** `components/Motion.tsx` (loaded after the page is interactive by `components/MotionLoader.tsx`) uses GSAP 3.13 with ScrollTrigger and SplitText, and Lenis for smooth scrolling. Pinned scenes snap to their steps.
-- **Accessibility:** with `prefers-reduced-motion` nothing animates or pins (the `html.motion` class is never set) and every scene reads complete. Hover effects only apply to real pointers.
+- **Look:** near-black ground, warm white type, the signboard yellow as the one accent. One family throughout: Archivo (400 for text up to 800 for the name set large). One 12-column container with 56px gutters on desktop, one glass button style. Photos are the studio's own work and shelves, cropped 4:3 at native resolution (`npm run images` writes them to `public/images/cine`).
+- **Home page:** hero (full-bleed background film, "SHINE SQUAD" set large across the top, the offer and a glass button bottom left, a pause button) · the promise, whose words light up as you read (the kit's word-highlight moment in `public/assets/moments`) · four visit steps, pinned and wiped one into the next · services · recent builds · Google rating and reviews, each opening on Google Maps · visit and map · WhatsApp booking · footer.
+- **Motion:** the hero enters in CSS alone (`html.m-enter`, set in the head before the first paint). `components/Motion.tsx` (loaded after the page is interactive by `components/MotionLoader.tsx`) runs GSAP 3.13 ScrollTrigger and SplitText with Lenis smooth scrolling: the film recedes into a card as you leave the hero, headings rise out of a mask once, in-page links glide and move focus to their section.
+- **Hero film:** `HERO_VIDEO` in `lib/site.ts`, attached after the page has loaded so it never competes with the first paint. It is hotlinked from cdn.sceneai.art for now; self-host it under `public/` with a poster frame before launch.
+- **Accessibility:** with `prefers-reduced-motion` nothing pins or scrubs (the `html.motion` class is never set), the film starts paused and every section reads complete. 44px touch targets on phones; hover effects only on real pointers.
 
 ## How "Book a free consultation" works (no backend)
 
@@ -119,8 +120,8 @@ Keeps WhatsApp **and** logs each enquiry, so no lead is lost even if the custome
 
 - **Phone, address, hours, services, builds, FAQs:** `lib/site.ts`
 - **Saved Google reviews:** `lib/reviews.ts` (copy new reviews unedited from Google; each `id` is the Maps review id, which makes the card open that exact review)
-- **Photos:** put new files in `../assets/photos`, then run `npm run images`. It applies the same colour grade and writes 480/708 px (store) and 480/828/1280 px (builds) WebP versions; `lib/image-loader.ts` picks the right size per screen.
+- **Photos:** put new files in `../assets/photos`, then run `npm run images`. It applies the same colour grade and writes WebP crops named by their real width (`public/images/cine/<name>-<width>.webp`); `lib/cine.ts` lists the sizes for each srcset.
 
 ## Credits
 
-Photos: the owner's own store photos. Build thumbnails and videos: the Car Jewel YouTube channel (@CarJewelHyd). Fonts: Archivo (subset, OFL), Geist and Geist Mono (OFL).
+Photos: the owner's own store photos. Build thumbnails and videos: the Car Jewel YouTube channel (@CarJewelHyd). Hero film: sceneai. Font: Archivo (OFL).

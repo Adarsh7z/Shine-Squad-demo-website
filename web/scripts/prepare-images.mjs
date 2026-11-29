@@ -2,7 +2,7 @@
 // copies the YouTube build thumbnails, and renders the Open Graph image.
 // Usage: npm run images
 import sharp from 'sharp';
-import { mkdir, readdir } from 'node:fs/promises';
+import { mkdir, readdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -91,20 +91,27 @@ function cine(img) {
   return img.modulate({ saturation: 0.88, brightness: 0.86 }).linear(1.14, -14);
 }
 await mkdir(path.join(out, 'cine'), { recursive: true });
+// The 4:3 crops fill the site's 4:3 frames (journey, service cards, service pages) at their native size,
+// so no frame ever shows a still blown up; the two wide ones are banners.
 const cineSet = [
-  [path.join(yt, 'wUas6KK3rPU.jpg'), 'i20', 0, 0, 1, 0.7], // red i20 under the hexagon lights
-  [path.join(yt, 'pQ68arJMB6w.jpg'), 'xuv700', 0, 0, 1, 1], // silver XUV700 in the bay
-  [path.join(yt, 'EWiajQ6AL_U.jpg'), 'thar', 0.04, 0.385, 0.97, 0.75], // two black Thar Roxx at dusk, captions cut off
-  [path.join(yt, '5pT7spDdFXU.jpg'), 'vitara', 0, 0, 1, 1], // Grand Vitara after its interior refit
-  [path.join(yt, 'vb7L3t6O2AY.jpg'), 'showroom', 0, 0.125, 1, 0.89], // signboard and open shop floor
+  [path.join(yt, 'wUas6KK3rPU.jpg'), 'i20', 0.33, 0, 0.855, 0.7], // red i20's bonnet and grille under the hexagon lights, 4:3
+  [path.join(yt, 'pQ68arJMB6w.jpg'), 'xuv700', 0.05, 0, 0.8, 1], // silver XUV700 in the bay, 4:3
+  [path.join(yt, 'EWiajQ6AL_U.jpg'), 'thar', 0.04, 0.385, 0.97, 0.75], // two black Thar Roxx at dusk, captions cut off (wide banner)
+  [path.join(yt, 'EWiajQ6AL_U.jpg'), 'thar-m', 0.6, 0.355, 0.905, 0.76], // one Thar Roxx head-on, the banner on phones, 4:3
+  [path.join(yt, '5pT7spDdFXU.jpg'), 'vitara', 0.07, 0, 0.82, 1], // Grand Vitara handed over, doors open, 4:3
+  [path.join(yt, 'vb7L3t6O2AY.jpg'), 'showroom', 0, 0.125, 1, 0.89], // signboard and open shop floor (wide)
+  [path.join(yt, '5TWGPZounhU.jpg'), 'harrier', 0.1, 0.17, 0.527, 0.74], // black Tata Harrier's front and light bar, title and logo cut off, 4:3
+  [path.join(yt, 'V_D8MGm7nAI.jpg'), 'porsche', 0.29, 0.3, 0.665, 1], // Porsche Cayenne outside the shop, insets and presenter cut off
 ];
+for (const [, name] of cineSet) for (const f of await readdir(path.join(out, 'cine'))) if (f.startsWith(`${name}-`) && /^\d+\.webp$/.test(f.slice(name.length + 1))) await rm(path.join(out, 'cine', f));
 for (const [file, name, x0, y0, x1, y1] of cineSet) {
   const m = await sharp(file).metadata();
   const box = { left: Math.round(m.width * x0), top: Math.round(m.height * y0), width: Math.round(m.width * (x1 - x0)), height: Math.round(m.height * (y1 - y0)) };
-  for (const w of [828, 1280]) {
-    await cine(sharp(file).extract(box)).resize({ width: w, withoutEnlargement: true }).webp({ quality: 76, effort: 6 }).toFile(path.join(out, 'cine', `${name}-${w}.webp`));
+  // 480, 828 and 1280 where the crop is wider, then the crop's own width; files are named by their real width
+  for (const w of [...[480, 828, 1280].filter((x) => x < box.width), box.width]) {
+    await cine(sharp(file).extract(box)).resize({ width: w }).webp({ quality: 76, effort: 6 }).toFile(path.join(out, 'cine', `${name}-${w}.webp`));
   }
-  console.log('cine', name);
+  console.log('cine', name, `${box.width}x${box.height}`);
 }
 // The owner's store photos, graded the same way (portrait, 708 px wide at most).
 for (const [file, name] of [...store, ['01-storefront-xuv700-signboard.webp', 'storefront-sign']]) {
@@ -121,9 +128,12 @@ for (const [file, name] of [...store, ['01-storefront-xuv700-signboard.webp', 's
   console.log('cine', name);
 }
 
-// Open Graph image: storefront photo on the right, wordmark on black.
+// Open Graph image: the shopfront from the signboard down on the right, wordmark on black.
 const W = 1200, H = 630;
-const photo = await grade(sharp(path.join(src, 'photos', store[0][0])))
+const ogSrc = path.join(src, 'photos', store[0][0]);
+const ogMeta = await sharp(ogSrc).metadata();
+const ogTop = Math.round(ogMeta.height * 0.225);
+const photo = await grade(sharp(ogSrc).extract({ left: 0, top: ogTop, width: ogMeta.width, height: ogMeta.height - ogTop }))
   .resize({ width: 520, height: 630, fit: 'cover', position: 'top' })
   .toBuffer();
 const svg = `

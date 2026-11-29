@@ -1,25 +1,24 @@
-import { Approach, Builds, Dull, Hero, Manifesto, Services, Statement, Steps } from '@/components/home/Sections';
+import Hero from '@/components/home/Hero';
+import { Builds, Journey, OurPromise, Services } from '@/components/home/Sections';
 import Reviews from '@/components/sections/Reviews';
 import Visit from '@/components/sections/Visit';
 import Booking from '@/components/sections/Booking';
 import { getReviews } from '@/lib/reviews';
 
 /*
-  A cinematic, scroll-driven home page (GSAP + ScrollTrigger + SplitText, Lenis smooth scroll; components/Motion.tsx):
-  hero · statement with a photo trail · approach · three pinned steps · manifesto · pinned services ·
-  "Dull / Ends Here" · previous builds · reviews · visit + map · booking (WhatsApp) · finale (footer).
+  The home page, in the order a customer asks their questions:
+  what is this (hero film) · what do you promise me · how does a visit work · what do you fit ·
+  what have you done · what do drivers say (Google) · where are you · book.
+  Motion: components/Motion.tsx (Lenis + GSAP ScrollTrigger); every section reads complete without it.
 */
 export default async function Home() {
   const reviews = await getReviews();
   return (
     <>
       <Hero />
-      <Statement />
-      <Approach />
-      <Steps />
-      <Manifesto />
+      <OurPromise />
+      <Journey />
       <Services />
-      <Dull />
       <Builds />
       <Reviews data={reviews} />
       <Visit />

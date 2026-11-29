@@ -22,7 +22,7 @@ npm run dev   # http://localhost:3100
 - **"Consult on WhatsApp"** booking bar: name + Indian mobile number open WhatsApp with a ready-written enquiry. No backend needed; the site is fully static for Cloudflare Pages
 - **Clickable Google reviews**: every card opens that exact review on Google Maps; fetched live from Google at build time when keys are set, with real saved reviews as a fallback
 - Google Maps embed of the shop
-- Scroll-driven "What actually sits on your paint" layer story with a live water-beading demo
-- Recent builds from the Car Jewel YouTube channel, playable in place
+- Full-bleed film hero with the name set large, a promise whose words light up as you read, and four pinned visit steps
+- Recent builds from the Car Jewel YouTube channel
 - 12 SEO service pages, LocalBusiness/FAQ/Service structured data, sitemap and robots
-- Lighthouse (production build): desktop 100/100/100/100, mobile 91/100/100/100
+- Lighthouse (production build): desktop 99/100/100/100, mobile 87/100/100/100 (90 with real throttling)

@@ -1,290 +1,227 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { MAIN_ACTION, business } from '@/lib/site';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { builds, business, serviceLabels } from '@/lib/site';
 import { cine, type CineName } from '@/lib/cine';
 
-function Pic({ name, alt, sizes, eager, className }: { name: CineName; alt: string; sizes: string; eager?: boolean; className?: string }) {
+/** A graded photograph with its srcset; lazy unless told otherwise. */
+function Pic({ name, alt, sizes, eager }: { name: CineName; alt: string; sizes: string; eager?: boolean }) {
   const p = cine(name);
-  return (
-    <img
-      className={className}
-      src={p.src}
-      srcSet={p.srcSet}
-      sizes={sizes}
-      width={p.width}
-      height={p.height}
-      alt={alt}
-      loading={eager ? 'eager' : 'lazy'}
-      fetchPriority={eager ? 'high' : undefined}
-      decoding="async"
-    />
-  );
+  return <img src={p.src} srcSet={p.srcSet} sizes={sizes} width={p.width} height={p.height} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />;
 }
 
-function Book({ solid }: { solid?: boolean }) {
+/* ---------------------------------------------------------------------
+   The promise: one statement that lights up word by word as you read it
+   (the kit's word-highlight moment, mounted by /assets/moments/moments.js)
+   --------------------------------------------------------------------- */
+export function OurPromise() {
   return (
-    <Link href="#book" className={`cta${solid ? ' cta--solid' : ''}`}>
-      {MAIN_ACTION} <ArrowRight aria-hidden="true" />
-    </Link>
-  );
-}
-
-/* 1 · Hero: the headline over the red i20 in the bay */
-export function Hero() {
-  return (
-    <section className="hero" data-hero aria-labelledby="hero-h">
-      <div className="hero__glow" aria-hidden="true" />
-      <h1 className="hero__title serif t-hero" id="hero-h" data-hero-title>
-        <span className="l1">Every Car Deserves</span>
-        <span className="l2" data-blur>
-          To Shine
-        </span>
-      </h1>
-      <div className="hero__car" data-hero-car>
-        <Pic name="i20" alt="Red Hyundai i20 with a deep gloss under the hexagon lights of the Shine Squad bay" sizes="(min-width: 1100px) 1180px, 170vw" eager />
-      </div>
-      <div className="hero__foot" data-hero-foot>
-        <p className="caps">Ceramic · PPF · Detailing · Accessories</p>
-        <a href="#book" className="cta">
-          {MAIN_ACTION} <ArrowRight aria-hidden="true" />
-        </a>
-        <p className="hero__scroll caps" aria-hidden="true">
-          Scroll <i />
-        </p>
-      </div>
-    </section>
-  );
-}
-
-/* 2 · Statement, with a trail of photographs moving past it */
-const trail: { name: CineName; x: number; w: number; alt: string }[] = [
-  { name: 'storefront-sign', x: 10, w: 20, alt: '' },
-  { name: 'audio-shelf', x: 60, w: 17, alt: '' },
-  { name: 'xuv700', x: 30, w: 30, alt: '' },
-  { name: 'seat-covers-wall', x: 74, w: 19, alt: '' },
-  { name: 'lighting-shelf', x: 22, w: 16, alt: '' },
-  { name: 'vitara', x: 50, w: 28, alt: '' },
-  { name: 'alloy-wheels-wall', x: 6, w: 18, alt: '' },
-  { name: 'care-products', x: 66, w: 17, alt: '' },
-];
-export function Statement() {
-  return (
-    <section className="statement" data-statement aria-label="What we do">
-      <div className="trail" aria-hidden="true">
-        {trail.map((t) => (
-          <div className="trail__img" key={t.name} style={{ left: `${t.x}%`, width: `calc(${t.w}vw * var(--trail-k, 1))`, aspectRatio: t.name === 'xuv700' || t.name === 'vitara' ? '16 / 10' : '4 / 5' }}>
-            <Pic name={t.name} alt={t.alt} sizes="22vw" />
-          </div>
-        ))}
-      </div>
-      <h2 className="statement__text serif t-l" data-lines>
-        We Don&rsquo;t Just Clean Cars
-        <span className="l2">We Make Them Shine</span>
-      </h2>
-    </section>
-  );
-}
-
-/* 3 · Approach: the studio, the brands we fit, how we work */
-export function Approach() {
-  return (
-    <section className="approach" data-approach aria-labelledby="approach-h">
-      <div className="approach__bg" data-reveal-bg>
-        <Pic name="showroom" alt="The Shine Squad signboard over the open shop floor on Minister Road" sizes="100vw" />
-      </div>
-      <div className="wrap">
-        <h2 className="serif t-xl" id="approach-h" data-lines>
-          Our Approach
-          <br />
-          To Every Car
+    <section className="promise" id="promise" aria-label="Our promise" data-moment="word-highlight">
+      <div className="wrap promise__grid">
+        <h2 className="promise__text mo-wh__text">
+          Nothing is fitted to your car until you have seen it, held it and <strong>agreed the price</strong>. Then it goes into our own bay, and photos of the work come to you on WhatsApp.
         </h2>
-        <div className="approach__foot">
-          <ul className="brands" aria-label="Brands we fit" data-fade>
-            <li>JBL</li>
-            <li>Pioneer</li>
-            <li>Moco</li>
-            <li>Turtle Wax</li>
-            <li>Top Gear</li>
-          </ul>
-          <div className="approach__copy" data-fade>
-            <p className="lede">Every job starts with your car in front of us: real samples of films, leathers and finishes to touch, and the scope and price agreed before any work begins.</p>
-            <Book />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* 4 · Steps: three stages of a job, pinned */
-const steps: { title: string; text: string; pic: CineName; alt: string }[] = [
-  { title: 'Inspect', text: 'Your car comes into the bay. We check the paint, cabin and lights under studio light and show you real samples before you choose.', pic: 'seat-covers-wall', alt: 'Wall of seat-cover samples in the showroom' },
-  { title: 'Craft', text: 'Decontamination and correction first, then coating, film or fitting, panel by panel, with photo updates on WhatsApp while we work.', pic: 'care-products', alt: 'Shelves of Turtle Wax car-care products in the showroom' },
-  { title: 'Deliver', text: 'You collect the car at the agreed time, with a walk-round of the work and a printed guide to caring for it.', pic: 'vitara', alt: 'White Maruti Grand Vitara ready for collection after its refit' },
-];
-export function Steps() {
-  return (
-    <section className="steps" data-steps aria-labelledby="steps-h">
-      <h2 className="sr-only" id="steps-h">
-        How a job works
-      </h2>
-      <div className="steps__bg" aria-hidden="true">
-        {steps.map((s) => (
-          <Pic key={s.title} name={s.pic} alt="" sizes="40vw" />
-        ))}
-      </div>
-      <div className="steps__inner">
-        <div className="steps__card">
-          {steps.map((s) => (
-            <Pic key={s.title} name={s.pic} alt={s.alt} sizes="(min-width: 768px) 34vw, 60vw" />
-          ))}
-        </div>
-        <div className="steps__text">
-          {steps.map((s, i) => (
-            <div className="step" key={s.title}>
-              <p className="step__count caps">
-                <b>0{i + 1}</b> / 03
-              </p>
-              <h3 className="serif t-xl">{s.title}</h3>
-              <p className="lede">{s.text}</p>
-              <Book />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* 5 · Manifesto: the words light up as they pass */
-export function Manifesto() {
-  return (
-    <section className="manifesto" data-manifesto aria-labelledby="manifesto-h">
-      <div className="wrap manifesto__grid">
-        <div className="manifesto__words">
-          <h2 className="serif t-l" id="manifesto-h" data-words>
-            A car should turn heads before it moves. Every panel, stitch and light is finished by hand.
-          </h2>
-          <p className="lede" data-fade>
-            Shine Squad is a unit of {business.parent}, fitting cars on Minister Road since {business.parentSince}. Coatings, film, wraps, interiors, wheels, lighting and audio, all under one roof.
+        <div className="promise__foot">
+          <p>
+            Shine Squad is a unit of <strong>{business.parent}</strong>, {business.parentLine}, since {business.parentSince}.
           </p>
-          <div data-fade>
-            <Book />
-          </div>
-        </div>
-        <div className="manifesto__pic" data-parallax>
-          <Pic name="alloy-wheels-wall" alt="Wall of alloy wheels in the Shine Squad showroom" sizes="(min-width: 900px) 34vw, 72vw" />
+          <a className="textlink" href="#process">
+            See how a visit works <ArrowDown aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>
   );
 }
 
-/* 6 · Services: pinned split, the photograph wipes in as each service arrives */
-const svcs: { slug: string; title: string; text: string; pic: CineName; alt: string }[] = [
-  { slug: 'ceramic-coating', title: 'Coating & PPF', text: 'Ceramic, graphene and paint protection film that keep a deep gloss and take the stone chips for you.', pic: 'xuv700', alt: 'Silver Mahindra XUV700 under the hexagon lights of the bay' },
-  { slug: 'car-wrapping', title: 'Wraps & Tint', text: 'A new colour or finish with the paint safe underneath, and sun film for a cooler cabin with less glare.', pic: 'storefront-sign', alt: 'Black Mahindra XUV700 with tinted windows at the Shine Squad door' },
-  { slug: 'seat-covers-mats', title: 'Interiors', text: 'Seat covers, floor mats and full leather wraps. Touch every grade on the wall before you choose.', pic: 'seat-covers-wall', alt: 'Wall of seat covers and floor mats in the showroom' },
-  { slug: 'alloy-wheels', title: 'Wheels', text: 'A wall of alloy designs, sized and fitted for your car, with the stance it deserves.', pic: 'alloy-wheels-wall', alt: 'Wall of alloy wheels in the showroom' },
-  { slug: 'lighting-upgrades', title: 'Lighting', text: 'Brighter headlights, projectors, DRLs and ambient light, wired cleanly and properly.', pic: 'lighting-shelf', alt: 'Shelf of LED headlamps and tail lamps' },
-  { slug: 'audio-video', title: 'Audio', text: 'Speakers, amplifiers and Android screens with 360° cameras, from JBL, Pioneer and Moco.', pic: 'audio-shelf', alt: 'Shelf of JBL and Moco speakers and amplifiers' },
+/* ---------------------------------------------------------------------
+   How a visit works: four steps; pinned and scrubbed on wide screens
+   --------------------------------------------------------------------- */
+const steps: { title: string; body: string; pic: CineName; alt: string }[] = [
+  {
+    title: 'Choose from real samples in the studio',
+    body: 'Start on WhatsApp or walk in. Everything we fit is on our shelves to see and touch, and we explain each grade.',
+    pic: 'care-products',
+    alt: 'Glass shelves of Turtle Wax care products in the showroom',
+  },
+  {
+    title: 'Inspect the car, agree the price',
+    body: 'We check your car under studio lights, then give you a clear price and ready time before any work starts.',
+    pic: 'xuv700',
+    alt: 'Silver Mahindra XUV700 under the hexagon lights of the detailing bay',
+  },
+  {
+    title: 'Your car in our bay, with photo updates',
+    body: 'Your car stays in our own bay with our team. Progress photos come to you on WhatsApp while we work.',
+    pic: 'i20',
+    alt: 'Bonnet and grille of a red Hyundai i20 under the hexagon lights of the bay',
+  },
+  {
+    title: 'Handover and a care guide',
+    body: 'We walk you round the finished car and hand you a printed care guide for the weeks ahead.',
+    pic: 'vitara',
+    alt: 'White Maruti Grand Vitara with its door open, ready for handover',
+  },
 ];
-function SvcActions({ slug }: { slug: string }) {
+
+export function Journey() {
   return (
-    <div className="svc__actions">
-      <Book />
-      <Link className="textlink" href={`/services/${slug}`}>
-        See the details <ArrowUpRight aria-hidden="true" />
-      </Link>
-    </div>
+    <section className="journey" id="process" aria-labelledby="journey-h" data-journey>
+      <div className="wrap journey__grid">
+        <header className="journey__head">
+          <h2 className="h2" id="journey-h" data-lines>
+            How a visit works
+          </h2>
+          <p className="lede">From the first chat to the handover, you know what is happening to your car and what it will cost.</p>
+        </header>
+        <ol className="journey__steps">
+          {steps.map((s, i) => (
+            <li className="step" key={s.title} data-step>
+              <figure className="step__pic" data-step-pic>
+                <Pic name={s.pic} alt={s.alt} sizes="(min-width: 768px) 50vw, 100vw" />
+              </figure>
+              <div className="step__text" data-step-text>
+                <span className="step__bar" aria-hidden="true" data-step-bar />
+                <span className="step__n">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="h3">{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }
+
+/* ---------------------------------------------------------------------
+   Services: six cards, each opening its own page
+   --------------------------------------------------------------------- */
+const cards: { slug: string; title: string; line: string; pic: CineName; alt: string }[] = [
+  {
+    slug: 'ceramic-coating',
+    title: 'Coating & PPF',
+    line: 'Ceramic, graphene and clear film that keep new paint new and bring older paint back.',
+    pic: 'harrier',
+    alt: 'Front of a black Tata Harrier with its light bar on, in the studio',
+  },
+  {
+    slug: 'car-wrapping',
+    title: 'Wraps & tint',
+    line: 'A new colour, a black roof or a cooler cabin, with the paint safe underneath.',
+    pic: 'porsche',
+    alt: 'Dark cherry Porsche Cayenne with tinted windows outside the showroom',
+  },
+  {
+    slug: 'seat-covers-mats',
+    title: 'Seat covers & mats',
+    line: 'Every grade of leatherette on the wall to touch, then cut for your model.',
+    pic: 'seat-covers-wall',
+    alt: 'Wall of Top Gear seat covers and floor mats in the showroom',
+  },
+  {
+    slug: 'alloy-wheels',
+    title: 'Alloy wheels',
+    line: 'A full wall of designs, sized, fitted and balanced for your car.',
+    pic: 'alloy-wheels-wall',
+    alt: 'Wall of alloy wheel designs in the showroom',
+  },
+  {
+    slug: 'lighting-upgrades',
+    title: 'LED lighting',
+    line: 'Projector headlamps, fog lamps and ambient light, wired properly and aimed.',
+    pic: 'lighting-shelf',
+    alt: 'Glass shelves of LED headlamps and tail lamps',
+  },
+  {
+    slug: 'audio-video',
+    title: 'Audio & screens',
+    line: 'JBL, Pioneer and Moco, heard in the showroom before they go in.',
+    pic: 'audio-shelf',
+    alt: 'Shelf of JBL speakers and Moco lights in their boxes',
+  },
+];
+const more = ['paint-protection-film', 'window-tinting', 'detail-spa-restoration', 'teflon-coating', 'electrical-headlight-repair', 'maintenance'];
+
 export function Services() {
   return (
-    <section className="services" id="services" data-services aria-labelledby="services-h">
-      <h2 className="sr-only" id="services-h">
-        Services
-      </h2>
-      <div className="services__pin">
-        <p className="services__index caps" aria-hidden="true">
-          <span>Service</span> <b data-svc-index>01</b> <span>/ 0{svcs.length}</span>
+    <section className="services sec" id="services" aria-labelledby="services-h">
+      <div className="wrap">
+        <header className="sec-head">
+          <h2 className="h2" id="services-h" data-lines>
+            What we fit and protect
+          </h2>
+          <p className="lede">Each service page lists what the work includes and answers the questions customers ask us most.</p>
+        </header>
+        <ul className="svc-grid">
+          {cards.map((c) => (
+            <li key={c.slug}>
+              <Link className="svc" href={`/services/${c.slug}`}>
+                <span className="svc__pic">
+                  <Pic name={c.pic} alt={c.alt} sizes="(min-width: 1024px) 430px, (min-width: 600px) 50vw, 100vw" />
+                </span>
+                <span className="svc__body">
+                  <span className="svc__title">{c.title}</span>
+                  <span className="svc__line">{c.line}</span>
+                  <span className="svc__arrow" aria-hidden="true">
+                    <ArrowUpRight />
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="svc-more">
+          <span>Also at the studio:</span>
+          {more.map((slug) => (
+            <Link key={slug} className="textlink" href={`/services/${slug}`}>
+              {serviceLabels[slug]}
+            </Link>
+          ))}
         </p>
-        <div className="services__text">
-          {svcs.map((s) => (
-            <div className="svc" key={s.slug}>
-              <h3 className="svc__title serif" data-chars>
-                {s.title}
-              </h3>
-              <p className="lede">{s.text}</p>
-              <SvcActions slug={s.slug} />
-            </div>
-          ))}
-        </div>
-        <div className="services__media">
-          {svcs.map((s) => (
-            <Pic key={s.slug} name={s.pic} alt={s.alt} sizes="50vw" />
-          ))}
-        </div>
-      </div>
-      <div className="wrap services__list">
-        {svcs.map((s, i) => (
-          <article className="svc-item" key={s.slug}>
-            <div className="svc-item__pic">
-              <Pic name={s.pic} alt={s.alt} sizes="(min-width: 768px) 45vw, 100vw" />
-            </div>
-            <div className="svc-item__text">
-              <p className="caps muted">Service 0{i + 1}</p>
-              <h3 className="serif t-xl">{s.title}</h3>
-              <p className="lede">{s.text}</p>
-              <SvcActions slug={s.slug} />
-            </div>
-          </article>
-        ))}
       </div>
     </section>
   );
 }
 
-/* 7 · Dull ends here */
-export function Dull() {
-  return (
-    <section className="dull" data-dull aria-labelledby="dull-h">
-      <p className="dull__word" aria-hidden="true" data-dull-word>
-        Dull
-      </p>
-      <div className="dull__pic" data-dull-pic>
-        <Pic name="xuv700" alt="Silver Mahindra XUV700 with a deep gloss under the bay lights" sizes="100vw" />
-      </div>
-      <div className="dull__end" data-dull-end>
-        <h2 className="serif t-xl" id="dull-h">
-          <span className="sr-only">Dull paint </span>Ends Here
-        </h2>
-        <p className="lede" style={{ textAlign: 'center' }}>
-          Coatings and film that keep the paint looking new for years, applied in our own bay next to KIMS.
-        </p>
-        <Book />
-      </div>
-    </section>
-  );
-}
-
-/* 8 · Previous builds */
+/* ---------------------------------------------------------------------
+   Builds: a wide still, then every filmed car as a line you can open
+   --------------------------------------------------------------------- */
 export function Builds() {
   return (
-    <section className="feature" id="builds" data-feature aria-labelledby="builds-h">
-      <div className="feature__bg" data-zoom>
-        <Pic name="i20" alt="Red Hyundai i20 build in the Shine Squad bay" sizes="100vw" />
-      </div>
-      <div className="feature__text" data-fade>
-        <p className="caps muted">Car Jewel on YouTube</p>
-        <h2 className="serif t-xl" id="builds-h">
-          Previous Builds
-        </h2>
-        <p className="lede">Porsche Cayenne, Mercedes E250, Thar Roxx, XUV700 and more, each one filmed in our bay for the Car Jewel channel.</p>
-        <a className="cta" href={business.youtube} target="_blank" rel="noopener noreferrer" data-track="click_youtube">
-          Watch the builds <ArrowUpRight aria-hidden="true" />
-        </a>
+    <section className="builds sec" id="builds" aria-labelledby="builds-h" data-builds>
+      <div className="wrap">
+        <header className="sec-head sec-head--row">
+          <div className="sec-head__text">
+            <h2 className="h2" id="builds-h" data-lines>
+              Recent builds from our studio
+            </h2>
+            <p className="lede">Each car below was filmed for the {business.parent} YouTube channel, from the first look to the finished job.</p>
+          </div>
+          <a className="btn" href={business.youtube} target="_blank" rel="noopener noreferrer" data-track="click_youtube">
+            Watch the builds on YouTube <span className="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+        </header>
+        <figure className="builds__banner" data-builds-banner>
+          <picture>
+            <source media="(max-width: 600px)" srcSet={cine('thar-m').srcSet} sizes="100vw" width={390} height={292} />
+            <Pic name="thar" alt="Black Mahindra Thar Roxx builds at dusk" sizes="(min-width: 1440px) 1328px, 100vw" />
+          </picture>
+        </figure>
+        <ol className="builds__list">
+          {builds.map((b) => (
+            <li key={b.id}>
+              <a className="build" href={`https://www.youtube.com/watch?v=${b.id}`} target="_blank" rel="noopener noreferrer" data-track="click_youtube">
+                <span className="build__car">{b.title}</span>
+                <span className="build__work">{b.work}</span>
+                <span className="build__go" aria-hidden="true">
+                  <ArrowUpRight />
+                </span>
+                <span className="sr-only">(opens the video on YouTube)</span>
+              </a>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

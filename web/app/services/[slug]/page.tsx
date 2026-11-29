@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
@@ -7,6 +6,7 @@ import { MAIN_ACTION, SITE_URL, business, getService, groups, links, serviceLabe
 import { getReviews } from '@/lib/reviews';
 import Reviews from '@/components/sections/Reviews';
 import Booking from '@/components/sections/Booking';
+import { cine, type CineName } from '@/lib/cine';
 
 export const dynamicParams = false;
 
@@ -14,20 +14,20 @@ export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
 
-/** One photograph per service, from the owner's store photos and the bay's build stills. */
-const photo: Record<string, { src: string; alt: string }> = {
-  'ceramic-coating': { src: '/images/builds/pQ68arJMB6w.webp', alt: 'Silver Mahindra XUV700 under the hexagon lights of the detailing bay' },
-  'paint-protection-film': { src: '/images/builds/i20-studio.webp', alt: 'Red Hyundai i20 with a deep gloss under the bay lights' },
-  'teflon-coating': { src: '/images/builds/5pT7spDdFXU.webp', alt: 'White Maruti Grand Vitara with a fresh polish' },
-  'car-wrapping': { src: '/images/builds/i20-studio.webp', alt: 'Red Hyundai i20 in the detailing bay' },
-  'window-tinting': { src: '/images/store/storefront-xuv700.webp', alt: 'Black Mahindra XUV700 with tinted windows outside the shop' },
-  'detail-spa-restoration': { src: '/images/store/care-products.webp', alt: 'Shelves of Turtle Wax car-care products' },
-  'audio-video': { src: '/images/store/audio-shelf.webp', alt: 'Shelf of JBL and Moco speakers and amplifiers' },
-  'seat-covers-mats': { src: '/images/store/seat-covers-wall.webp', alt: 'Wall of seat covers and floor mats in the showroom' },
-  'lighting-upgrades': { src: '/images/store/lighting-shelf.webp', alt: 'Shelf of LED headlamps and tail lamps' },
-  'alloy-wheels': { src: '/images/store/alloy-wheels-wall.webp', alt: 'Wall of alloy wheels in the showroom' },
-  'electrical-headlight-repair': { src: '/images/store/lighting-shelf.webp', alt: 'Shelf of headlamps and lighting parts' },
-  maintenance: { src: '/images/store/care-products.webp', alt: 'Shelves of car-care products and oils' },
+/** One photograph per service, from the owner's store photos and the bay's build stills (graded set). */
+const photo: Record<string, { name: CineName; alt: string }> = {
+  'ceramic-coating': { name: 'xuv700', alt: 'Silver Mahindra XUV700 under the hexagon lights of the detailing bay' },
+  'paint-protection-film': { name: 'harrier', alt: 'Black Tata Harrier with a deep gloss in the studio' },
+  'teflon-coating': { name: 'vitara', alt: 'White Maruti Grand Vitara with a fresh polish' },
+  'car-wrapping': { name: 'porsche', alt: 'Dark cherry Porsche Cayenne outside the showroom' },
+  'window-tinting': { name: 'i20', alt: 'Red Hyundai i20 in the bay under hexagon lights' },
+  'detail-spa-restoration': { name: 'care-products', alt: 'Shelves of Turtle Wax car-care products' },
+  'audio-video': { name: 'audio-shelf', alt: 'Shelf of JBL speakers and Moco lights in their boxes' },
+  'seat-covers-mats': { name: 'seat-covers-wall', alt: 'Wall of Top Gear seat covers and floor mats in the showroom' },
+  'lighting-upgrades': { name: 'lighting-shelf', alt: 'Glass shelves of LED headlamps and tail lamps' },
+  'alloy-wheels': { name: 'alloy-wheels-wall', alt: 'Wall of alloy wheel designs in the showroom' },
+  'electrical-headlight-repair': { name: 'lighting-shelf', alt: 'Glass shelves of headlamps and lighting parts' },
+  maintenance: { name: 'care-products', alt: 'Shelves of car-care products and oils' },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -52,6 +52,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const reviews = await getReviews();
   const related = services.filter((x) => x.group === s.group && x.slug !== s.slug);
   const pic = photo[s.slug];
+  const img = cine(pic.name);
 
   const ld = [
     {
@@ -84,27 +85,28 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     <>
       <section className="page-head" aria-labelledby="svc-h">
         <div className="wrap page-head__grid">
-          <div>
+          <div className="page-head__text">
             <Link className="crumb" href="/#services">
               <ArrowLeft aria-hidden="true" /> All services
             </Link>
-            <h1 className="serif t-xl" id="svc-h" data-lines>
+            <h1 className="page-title" id="svc-h" data-lines>
               {s.name}
             </h1>
-            <p className="lede" style={{ maxWidth: '46ch', fontSize: 17 }}>
+            <p className="lede">
               {s.intro}
             </p>
             <div className="page-head__actions">
-              <a href="#book" className="cta cta--solid">
-                {MAIN_ACTION} <ArrowRight aria-hidden="true" />
+              <a href="#book" className="btn btn--solid">
+                {MAIN_ACTION} <span className="btn__arrow" aria-hidden="true">↗</span>
               </a>
-              <a href={links.tel} className="cta" data-track="click_call">
+              <a href={links.tel} className="btn" data-track="click_call">
                 Call {business.phoneDisplay}
               </a>
             </div>
           </div>
-          <div className="page-photo" data-fade>
-            <Image src={pic.src} alt={pic.alt} fill priority sizes="(min-width: 1024px) 588px, 100vw" />
+          <div className="page-photo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={img.src} srcSet={img.srcSet} sizes="(min-width: 960px) 50vw, 100vw" width={img.width} height={img.height} alt={pic.alt} fetchPriority="high" />
           </div>
         </div>
       </section>
@@ -112,7 +114,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="block" aria-labelledby="inc-h">
         <div className="wrap split">
           <div>
-            <h2 className="serif t-l" id="inc-h" data-lines>
+            <h2 className="h2" id="inc-h" data-lines>
               What the work includes
             </h2>
             <p className="lede">We inspect your car first, then agree the exact scope, price and ready time with you before any work starts.</p>
@@ -130,7 +132,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <section className="block" aria-labelledby="why-h">
         <div className="wrap split">
-          <h2 className="serif t-l" data-lines id="why-h">
+          <h2 className="h2" id="why-h" data-lines>
             What you get from {serviceLabels[s.slug].toLowerCase()}
           </h2>
           <div className="why">
@@ -146,7 +148,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <section className="block" aria-labelledby="qa-h">
         <div className="wrap split">
-          <h2 className="serif t-l" data-lines id="qa-h">
+          <h2 className="h2" id="qa-h" data-lines>
             Questions about {serviceLabels[s.slug].toLowerCase()}
           </h2>
           <div className="qa">
@@ -163,7 +165,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {related.length > 0 && (
         <section className="block" aria-labelledby="rel-h">
           <div className="wrap split">
-            <h2 className="serif t-l" data-lines id="rel-h">
+            <h2 className="h2" id="rel-h" data-lines>
               More in {groups[s.group].title.toLowerCase()}
             </h2>
             <ul className="rows">

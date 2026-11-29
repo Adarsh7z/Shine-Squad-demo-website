@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Albert_Sans, Instrument_Serif } from 'next/font/google';
-import localFont from 'next/font/local';
+import { Archivo } from 'next/font/google';
 import './globals.css';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
@@ -9,19 +8,8 @@ import ClientEffects from '@/components/ClientEffects';
 import MotionLoader from '@/components/MotionLoader';
 import { SITE_URL, business, fullAddress, links } from '@/lib/site';
 
-// Archivo, instanced at width 125 (Expanded) with weights 700–800 and subset to Latin: ~19 KB instead of ~88 KB.
-const archivo = localFont({
-  src: './fonts/archivo-expanded.woff2',
-  weight: '700 800',
-  style: 'normal',
-  variable: '--f-archivo',
-  display: 'swap',
-  declarations: [{ prop: 'font-stretch', value: '125%' }],
-  fallback: ['Arial Black', 'Arial', 'sans-serif'],
-});
-// Display: Instrument Serif (tall, high-contrast). Text and labels: Albert Sans.
-const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', variable: '--f-serif', display: 'swap' });
-const albert = Albert_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--f-albert', display: 'swap' });
+// One family for everything: Archivo, variable weight (400 text to 800 for the name set large).
+const archivo = Archivo({ subsets: ['latin'], variable: '--f-archivo', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -43,10 +31,11 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image' },
   formatDetection: { telephone: false },
+  other: { 'page-type': 'place', 'site-kind': 'other', 'page-kind': 'place' },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#070707',
+  themeColor: '#0a0a0b',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -88,12 +77,12 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" suppressHydrationWarning className={`${archivo.variable} ${serif.variable} ${albert.variable}`}>
+    <html lang="en-IN" suppressHydrationWarning data-type="place" className={archivo.variable}>
       <head>
-        {/* Scroll motion runs only with script and without reduced motion; the class is set before first paint so pinned layouts don't jump. */}
+        {/* Motion runs only with script and without reduced motion; the class is set before first paint so the pinned layout doesn't jump. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');",
+            __html: "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion','m-enter');",
           }}
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
