@@ -609,11 +609,6 @@ html.motion .bar[data-logo='hidden'] .bar__logo:not(:focus-visible) {
   object-fit: cover;
   object-position: center 60%;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 1.4s var(--ease);
-}
-.hero__video.is-ready {
-  opacity: 1;
 }
 .hero__shade {
   position: absolute;
@@ -1969,9 +1964,6 @@ html.m-enter .hero[data-enter] .hero__pause {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-  .hero__video {
-    opacity: 1;
   }
 }
 

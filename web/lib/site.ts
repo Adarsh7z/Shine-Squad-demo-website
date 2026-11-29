@@ -316,8 +316,10 @@ export const offerGroups = [
 /** The main action, word for word in the nav, the hero, the booking and the phone bar. */
 export const MAIN_ACTION = 'Book a free consultation';
 
-/** The hero's background film, supplied with the design brief (hosted on the SceneAI CDN). */
-export const HERO_VIDEO = 'https://cdn.sceneai.art/Hero%20section%20video%20file%20(2)/37091057-3719-4207-815c-745ebf57aeb4.mp4';
+/** The hero's background film, supplied with the design brief (by SceneAI), served from the site itself:
+ * 1280x720, an 8-second loop. The poster is its first frame, so the hand-over to playback is seamless. */
+export const HERO_VIDEO = '/video/hero.mp4';
+export const HERO_POSTER = '/video/hero-poster.webp';
 
 // Real builds from the Car Jewel YouTube channel.
 export const builds = [

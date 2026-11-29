@@ -1,20 +1,21 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { preconnect } from 'react-dom';
+import { preload } from 'react-dom';
 import { Pause, Play } from 'lucide-react';
-import { HERO_VIDEO, MAIN_ACTION } from '@/lib/site';
+import { HERO_POSTER, HERO_VIDEO, MAIN_ACTION } from '@/lib/site';
 
 /**
  * The first screen: the background film, the name set large across the top, and the offer
  * bottom left. The film always plays: play() runs on mount and again on every pause, ended,
  * loadedmetadata and canplay event, when the tab comes back, and from a one-second watchdog.
  * Only the visitor can stop it, with the small button (and visitors who ask their device for
- * reduced motion start on a still frame). The film is attached once the page has loaded, so on a
- * slow phone its 6 MB never competes with the first paint; the dark ground holds until it plays.
+ * reduced motion start on a still frame). The film's first frame shows at once as the poster; the
+ * film itself is attached once the page has loaded, so on a slow phone its 6 MB never competes
+ * with the first paint, and it takes over from the poster without a seam.
  */
 export default function Hero() {
-  preconnect('https://cdn.sceneai.art');
+  preload(HERO_POSTER, { as: 'image', fetchPriority: 'high' });
   const ref = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
   const [paused, setPaused] = useState(false);
@@ -32,7 +33,6 @@ export default function Hero() {
       v.pause();
     }
 
-    const show = () => v.classList.add('is-ready');
     const play = () => {
       if (userPaused.current) return;
       const p = v.play();
@@ -44,13 +44,10 @@ export default function Hero() {
 
     const resume = ['pause', 'ended', 'loadedmetadata', 'canplay'] as const;
     resume.forEach((e) => v.addEventListener(e, play));
-    v.addEventListener('playing', show);
-    v.addEventListener('loadeddata', show);
     document.addEventListener('visibilitychange', onVisible);
     const watchdog = window.setInterval(() => {
       if (v.paused) play();
     }, 1000);
-    if (v.readyState >= 2) show();
     const attach = () => {
       if (!v.getAttribute('src')) {
         v.src = HERO_VIDEO;
@@ -65,8 +62,6 @@ export default function Hero() {
 
     return () => {
       resume.forEach((e) => v.removeEventListener(e, play));
-      v.removeEventListener('playing', show);
-      v.removeEventListener('loadeddata', show);
       document.removeEventListener('visibilitychange', onVisible);
       window.removeEventListener('load', attach);
       window.clearInterval(watchdog);
@@ -99,6 +94,7 @@ export default function Hero() {
           loop
           playsInline
           preload="auto"
+          poster={HERO_POSTER}
           disablePictureInPicture
           disableRemotePlayback
           aria-hidden="true"
