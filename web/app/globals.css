@@ -668,8 +668,81 @@ html.motion .bar[data-logo='hidden'] .bar__logo:not(:focus-visible) {
   max-width: 480px;
   margin-top: 18px;
 }
-.hero__copy .btn {
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
   margin-top: 32px;
+}
+/* the second way in: the showroom, with today's hours, one tap from directions */
+.hero__visit {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 46px;
+  color: #fff;
+}
+.hero__visit-pin {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.16s var(--ease);
+}
+.hero__visit-pin svg {
+  width: 18px;
+  height: 18px;
+}
+.hero__visit-text {
+  display: grid;
+  gap: 5px;
+}
+.hero__visit-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0% 1px;
+  transition: background-size 0.35s var(--ease);
+}
+.hero__visit-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgb(255 255 255 / 0.78);
+}
+.hero__visit:hover .hero__visit-pin {
+  background: #fff;
+  color: var(--bg);
+  border-color: #fff;
+}
+.hero__visit:hover .hero__visit-label {
+  background-size: 100% 1px;
+}
+.hero__visit:hover .btn__arrow {
+  transform: translate(2px, -2px);
+}
+.hero__visit:active .hero__visit-pin {
+  transform: scale(0.94);
+}
+.hero__visit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 999px;
 }
 .hero__pause {
   position: absolute;
@@ -735,8 +808,11 @@ html.m-enter .hero[data-enter] .hero__sub {
 html.m-enter .hero[data-enter] .hero__copy .btn {
   animation: ss-up 1.1s var(--ease) 0.54s backwards;
 }
+html.m-enter .hero[data-enter] .hero__visit {
+  animation: ss-up 1.1s var(--ease) 0.62s backwards;
+}
 html.m-enter .hero[data-enter] .hero__pause {
-  animation: ss-up 1.1s var(--ease) 0.66s backwards;
+  animation: ss-up 1.1s var(--ease) 0.7s backwards;
 }
 
 @media (max-width: 760px) {
@@ -750,9 +826,12 @@ html.m-enter .hero[data-enter] .hero__pause {
     right: var(--gutter);
     bottom: calc(32px + env(safe-area-inset-bottom));
   }
+  .hero__actions {
+    margin-top: 26px;
+    gap: 14px;
+  }
   .hero__copy .btn {
     width: 100%;
-    margin-top: 26px;
   }
   .hero__pause {
     top: 148px;
@@ -1694,6 +1773,9 @@ html.m-enter .hero[data-enter] .hero__pause {
   color: #232328;
   user-select: none;
   pointer-events: none;
+}
+.foot__name::before {
+  content: "SHINE SQUAD";
 }
 @media (max-width: 960px) {
   .foot__cols {

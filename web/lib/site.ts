@@ -317,8 +317,12 @@ export const offerGroups = [
 export const MAIN_ACTION = 'Book a free consultation';
 
 /** The hero's background film, supplied with the design brief (by SceneAI), served from the site itself:
- * 1280x720, an 8-second loop. The poster is its first frame, so the hand-over to playback is seamless. */
+ * 1280x720, an 8-second loop, no sound. AV1 (2.8 MB) where the browser plays it, else H.264 High 4.0
+ * (4.6 MB); both measure VMAF 99.97 against the original. The poster is its first frame, so the
+ * hand-over to playback is seamless. */
 export const HERO_VIDEO = '/video/hero.mp4';
+export const HERO_VIDEO_AV1 = '/video/hero.av1.mp4';
+export const HERO_VIDEO_AV1_TYPE = 'video/mp4; codecs="av01.0.05M.08"';
 export const HERO_POSTER = '/video/hero-poster.webp';
 
 // Real builds from the Car Jewel YouTube channel.

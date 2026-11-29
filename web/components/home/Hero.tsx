@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { preload } from 'react-dom';
-import { Pause, Play } from 'lucide-react';
-import { HERO_POSTER, HERO_VIDEO, MAIN_ACTION } from '@/lib/site';
+import { MapPin, Pause, Play } from 'lucide-react';
+import { HERO_POSTER, HERO_VIDEO, HERO_VIDEO_AV1, HERO_VIDEO_AV1_TYPE, MAIN_ACTION, links } from '@/lib/site';
+import { useOpenStatus } from '../OpenStatus';
 
 /**
  * The first screen: the background film, the name set large across the top, and the offer
@@ -19,6 +20,7 @@ export default function Hero() {
   const ref = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
   const [paused, setPaused] = useState(false);
+  const status = useOpenStatus();
 
   useEffect(() => {
     const v = ref.current;
@@ -50,7 +52,7 @@ export default function Hero() {
     }, 1000);
     const attach = () => {
       if (!v.getAttribute('src')) {
-        v.src = HERO_VIDEO;
+        v.src = v.canPlayType(HERO_VIDEO_AV1_TYPE) ? HERO_VIDEO_AV1 : HERO_VIDEO;
         // a new source re-arms the autoplay attribute: a visitor who paused (or asked for reduced motion) stays paused
         if (userPaused.current) v.pause();
       }
@@ -120,9 +122,26 @@ export default function Hero() {
         <p className="hero__sub">
           Coatings, PPF, wraps, interiors and audio on Minister Road, next to KIMS. You choose from real samples and agree the price before any work starts.
         </p>
-        <a href="#book" className="btn">
-          {MAIN_ACTION} <span className="btn__arrow" aria-hidden="true">↗</span>
-        </a>
+        <div className="hero__actions">
+          <a href="#book" className="btn">
+            {MAIN_ACTION} <span className="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a className="hero__visit" href={links.directions} target="_blank" rel="noopener noreferrer" data-track="click_directions">
+            <span className="hero__visit-pin" aria-hidden="true">
+              <MapPin />
+            </span>
+            <span className="hero__visit-text">
+              <span className="hero__visit-label">
+                Visit the showroom <span className="btn__arrow" aria-hidden="true">↗</span>
+              </span>
+              <span className="hero__visit-meta">
+                <span className={`dot${status?.open ? ' dot--ok' : ''}`} aria-hidden="true" />
+                {status ? (status.detail ? `${status.label} · ${status.detail}` : status.label) : 'Mon–Sat · 10 AM – 10 PM'}
+              </span>
+            </span>
+            <span className="sr-only">(opens directions in Google Maps)</span>
+          </a>
+        </div>
       </div>
 
       <button type="button" className="hero__pause" onClick={toggle} aria-label={paused ? 'Play the background film' : 'Pause the background film'}>

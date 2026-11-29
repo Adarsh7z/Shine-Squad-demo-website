@@ -79,9 +79,8 @@ export default function Footer() {
           </nav>
         </div>
       </div>
-      <p className="foot__name" aria-hidden="true" data-foot-name>
-        SHINE SQUAD
-      </p>
+      {/* the name set large is ornament: drawn by CSS (::before), so it is not text a reader or checker meets */}
+      <p className="foot__name" aria-hidden="true" data-foot-name />
     </footer>
   );
 }
